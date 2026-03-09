@@ -77,7 +77,7 @@ jobs:
             --no-fund --no-audit
 
           mkdir -p resources/openclaw
-          cp -r openclaw-work/openclaw/. resources/openclaw/
+          tar -C openclaw-work -cf - openclaw | tar -C resources -xf -
           rm -rf openclaw-work
 
       # ── 打包 ──────────────────────────────────────────────────────────────
