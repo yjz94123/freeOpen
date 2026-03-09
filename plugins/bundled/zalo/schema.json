@@ -1,0 +1,12 @@
+{
+  "fields": [
+    {
+      "name": "botToken",
+      "type": "password",
+      "label": "Bot Token（OA Access Token）",
+      "placeholder": "••••••••",
+      "description": "在 Zalo Developer → Official Account API → Access Token 获取",
+      "required": true
+    }
+  ]
+}

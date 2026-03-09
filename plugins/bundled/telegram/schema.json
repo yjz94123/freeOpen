@@ -1,0 +1,11 @@
+{
+  "fields": [
+    {
+      "name": "botToken",
+      "type": "password",
+      "label": "Bot Token",
+      "placeholder": "123456:ABC-DEF••••••••",
+      "required": true
+    }
+  ]
+}

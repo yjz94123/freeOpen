@@ -1,0 +1,16 @@
+{
+  "fields": [
+    {
+      "name": "dmPolicy",
+      "type": "select",
+      "label": "私信策略",
+      "defaultValue": "pairing",
+      "options": [
+        { "label": "配对审批（推荐）", "value": "pairing" },
+        { "label": "仅白名单", "value": "allowlist" },
+        { "label": "开放", "value": "open" },
+        { "label": "禁用私信", "value": "disabled" }
+      ]
+    }
+  ]
+}

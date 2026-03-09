@@ -1,0 +1,23 @@
+{
+  "id": "com.openclaw.nostr",
+  "name": "Nostr Setup",
+  "version": "1.0.0",
+  "apiVersion": "1",
+  "capabilities": ["ui.panel", "action.run"],
+  "permissions": ["openclaw.config.write"],
+  "entry": { "main": "main.js" },
+  "contributes": {
+    "panels": [
+      {
+        "id": "nostr",
+        "title": "Nostr 配置",
+        "slot": "config.panel",
+        "action": "apply",
+        "submitLabel": "应用 Nostr 配置",
+        "note": "私钥不写入日志，请妥善保管",
+        "schema": "schema.json"
+      }
+    ],
+    "diagnostics": [{ "id": "config", "title": "Nostr 配置完整性" }]
+  }
+}

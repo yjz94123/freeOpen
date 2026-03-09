@@ -1,0 +1,23 @@
+{
+  "id": "com.openclaw.line",
+  "name": "LINE Setup",
+  "version": "1.0.0",
+  "apiVersion": "1",
+  "capabilities": ["ui.panel", "action.run"],
+  "permissions": ["openclaw.config.write"],
+  "entry": { "main": "main.js" },
+  "contributes": {
+    "panels": [
+      {
+        "id": "line",
+        "title": "LINE 配置",
+        "slot": "config.panel",
+        "action": "apply",
+        "submitLabel": "应用 LINE 配置",
+        "note": "Channel Access Token 不写入日志",
+        "schema": "schema.json"
+      }
+    ],
+    "diagnostics": [{ "id": "config", "title": "LINE 配置完整性" }]
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "fields": [
+    {
+      "name": "clientId",
+      "type": "text",
+      "label": "Client ID（AppKey）",
+      "placeholder": "dingxxxxxxxxxxxxxxxx",
+      "required": true
+    },
+    {
+      "name": "clientSecret",
+      "type": "password",
+      "label": "Client Secret（AppSecret）",
+      "placeholder": "••••••••",
+      "required": true
+    },
+    {
+      "name": "robotCode",
+      "type": "text",
+      "label": "Robot Code（机器人 Code）",
+      "placeholder": "dingxxxxxxxxxxxxxxxx",
+      "description": "用于媒体下载和卡片消息发送，可选"
+    },
+    {
+      "name": "corpId",
+      "type": "text",
+      "label": "Corp ID（企业 ID）",
+      "placeholder": "dingxxxxxxxxxxxxxxxx",
+      "description": "企业标识，可选"
+    },
+    {
+      "name": "agentId",
+      "type": "text",
+      "label": "Agent ID（应用 ID）",
+      "placeholder": "123456789",
+      "description": "钉钉应用 ID，可选"
+    }
+  ]
+}

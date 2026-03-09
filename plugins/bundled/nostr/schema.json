@@ -1,0 +1,20 @@
+{
+  "fields": [
+    {
+      "name": "privateKey",
+      "type": "password",
+      "label": "私钥（nsec 或 hex）",
+      "placeholder": "nsec1•••••• 或 64位十六进制",
+      "description": "Nostr 账号私钥，用于签名消息和解密 DM",
+      "required": true
+    },
+    {
+      "name": "relays",
+      "type": "text",
+      "label": "Relay 地址（逗号分隔）",
+      "placeholder": "wss://relay.damus.io,wss://nos.lol",
+      "description": "多个 Relay 用英文逗号分隔",
+      "required": true
+    }
+  ]
+}

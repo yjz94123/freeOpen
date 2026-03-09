@@ -1,0 +1,78 @@
+{
+  "fields": [
+    {
+      "name": "primaryModel",
+      "type": "select",
+      "label": "默认模型",
+      "defaultValue": "deepseek/deepseek-chat",
+      "description": "Agent 默认使用的模型，选项来自已配置的 AI 提供商",
+      "options": [
+        { "label": "deepseek / deepseek-chat", "value": "deepseek/deepseek-chat" },
+        { "label": "openai / gpt-4o-mini", "value": "openai/gpt-4o-mini" },
+        { "label": "openai / gpt-4o", "value": "openai/gpt-4o" },
+        { "label": "anthropic / claude-3-5-sonnet-latest", "value": "anthropic/claude-3-5-sonnet-latest" },
+        { "label": "google / gemini-2.0-flash", "value": "google/gemini-2.0-flash" },
+        { "label": "自定义…", "value": "__custom__" }
+      ]
+    },
+    {
+      "name": "primaryModelCustom",
+      "type": "text",
+      "label": "自定义模型（provider/model-id）",
+      "placeholder": "deepseek/deepseek-chat",
+      "showWhen": {
+        "field": "primaryModel",
+        "equals": "__custom__"
+      }
+    },
+    {
+      "name": "compactionMode",
+      "type": "select",
+      "label": "上下文压缩模式",
+      "defaultValue": "safeguard",
+      "options": [
+        { "label": "安全（safeguard）", "value": "safeguard" },
+        { "label": "自动（auto）", "value": "auto" },
+        { "label": "关闭（disabled）", "value": "disabled" }
+      ]
+    },
+    {
+      "name": "commandsNative",
+      "type": "select",
+      "label": "原生命令模式",
+      "defaultValue": "auto",
+      "options": [
+        { "label": "自动（auto）", "value": "auto" },
+        { "label": "启用（enabled）", "value": "enabled" },
+        { "label": "禁用（disabled）", "value": "disabled" }
+      ]
+    },
+    {
+      "name": "commandsNativeSkills",
+      "type": "select",
+      "label": "原生技能模式",
+      "defaultValue": "auto",
+      "options": [
+        { "label": "自动（auto）", "value": "auto" },
+        { "label": "启用（enabled）", "value": "enabled" },
+        { "label": "禁用（disabled）", "value": "disabled" }
+      ]
+    },
+    {
+      "name": "commandsRestart",
+      "type": "checkbox",
+      "label": "异常时自动重启",
+      "defaultValue": true
+    },
+    {
+      "name": "commandsOwnerDisplay",
+      "type": "select",
+      "label": "所有者名称显示方式",
+      "defaultValue": "raw",
+      "options": [
+        { "label": "原始（raw）", "value": "raw" },
+        { "label": "友好（friendly）", "value": "friendly" }
+      ]
+    }
+  ]
+}

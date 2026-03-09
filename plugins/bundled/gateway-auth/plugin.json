@@ -1,0 +1,29 @@
+{
+  "id": "com.openclaw.gateway-auth",
+  "name": "网关认证",
+  "version": "1.0.0",
+  "apiVersion": "1",
+  "capabilities": [
+    "ui.panel",
+    "action.run"
+  ],
+  "permissions": [
+    "openclaw.config.write"
+  ],
+  "entry": {
+    "main": "main.js"
+  },
+  "contributes": {
+    "panels": [
+      {
+        "id": "gateway-auth",
+        "title": "网关认证配置",
+        "slot": "config.panel",
+        "action": "apply",
+        "submitLabel": "应用配置",
+        "note": "Token 不写入日志",
+        "schema": "schema.json"
+      }
+    ]
+  }
+}

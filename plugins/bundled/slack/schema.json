@@ -1,0 +1,27 @@
+{
+  "fields": [
+    {
+      "name": "appToken",
+      "type": "password",
+      "label": "App Token（Socket Mode）",
+      "placeholder": "xapp-1-•••••���••",
+      "description": "在 Slack App 管理页 → Basic Information → App-Level Tokens 生成，需 connections:write 权限",
+      "required": true
+    },
+    {
+      "name": "botToken",
+      "type": "password",
+      "label": "Bot Token",
+      "placeholder": "xoxb-••••••••",
+      "description": "在 Slack App 管理页 → OAuth & Permissions → Bot User OAuth Token",
+      "required": true
+    },
+    {
+      "name": "signingSecret",
+      "type": "password",
+      "label": "Signing Secret（可选）",
+      "placeholder": "••••••••",
+      "description": "在 Slack App 管理页 → Basic Information → Signing Secret，HTTP 模式下需要"
+    }
+  ]
+}

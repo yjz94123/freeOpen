@@ -1,0 +1,44 @@
+{
+  "id": "com.openclaw.telegram",
+  "name": "Telegram Setup",
+  "version": "1.0.0",
+  "apiVersion": "1",
+  "capabilities": [
+    "ui.panel",
+    "action.run"
+  ],
+  "permissions": [
+    "openclaw.config.write"
+  ],
+  "entry": {
+    "main": "main.js"
+  },
+  "contributes": {
+    "panels": [
+      {
+        "id": "telegram",
+        "title": "Telegram 配置",
+        "slot": "config.panel",
+        "action": "apply",
+        "submitLabel": "应用 Telegram 配置",
+        "note": "Bot Token 不写入日志",
+        "schema": "schema.json"
+      },
+      {
+        "id": "telegram-pairing",
+        "title": "Telegram 配对审批",
+        "slot": "config.panel",
+        "action": "approvePairing",
+        "submitLabel": "审批配对码",
+        "note": "收到 Pairing Code 后在这里审批",
+        "schema": "pairing-schema.json"
+      }
+    ],
+    "diagnostics": [
+      {
+        "id": "config",
+        "title": "Telegram 配置完整性"
+      }
+    ]
+  }
+}

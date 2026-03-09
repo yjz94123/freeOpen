@@ -1,0 +1,27 @@
+{
+  "fields": [
+    {
+      "name": "appId",
+      "type": "text",
+      "label": "App ID（Application ID）",
+      "placeholder": "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
+      "description": "Azure → App registrations → Application (client) ID",
+      "required": true
+    },
+    {
+      "name": "clientSecret",
+      "type": "password",
+      "label": "Client Secret",
+      "placeholder": "••••••••",
+      "description": "Azure → App registrations → Certificates & secrets → 新建客户端密码",
+      "required": true
+    },
+    {
+      "name": "tenantId",
+      "type": "text",
+      "label": "Tenant ID（可选）",
+      "placeholder": "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
+      "description": "留空则允许任意租户，填写则限定单一组织"
+    }
+  ]
+}

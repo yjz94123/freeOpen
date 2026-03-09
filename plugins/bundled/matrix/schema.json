@@ -1,0 +1,28 @@
+{
+  "fields": [
+    {
+      "name": "homeserverUrl",
+      "type": "text",
+      "label": "Homeserver 地址",
+      "placeholder": "https://matrix.org",
+      "description": "你的 Matrix 服务器地址，如 matrix.org 或自建服务器",
+      "required": true
+    },
+    {
+      "name": "userId",
+      "type": "text",
+      "label": "User ID",
+      "placeholder": "@bot:matrix.org",
+      "description": "机器人账号的完整 Matrix ID",
+      "required": true
+    },
+    {
+      "name": "accessToken",
+      "type": "password",
+      "label": "Access Token",
+      "placeholder": "syt_••••••••",
+      "description": "通过 Element 登录后在 Settings → Help → Access Token 获取",
+      "required": true
+    }
+  ]
+}

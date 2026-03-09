@@ -1,0 +1,23 @@
+{
+  "id": "com.openclaw.irc",
+  "name": "IRC Setup",
+  "version": "1.0.0",
+  "apiVersion": "1",
+  "capabilities": ["ui.panel", "action.run"],
+  "permissions": ["openclaw.config.write"],
+  "entry": { "main": "main.js" },
+  "contributes": {
+    "panels": [
+      {
+        "id": "irc",
+        "title": "IRC 配置",
+        "slot": "config.panel",
+        "action": "apply",
+        "submitLabel": "应用 IRC 配置",
+        "note": "密码不写入日志",
+        "schema": "schema.json"
+      }
+    ],
+    "diagnostics": [{ "id": "config", "title": "IRC 配置完整性" }]
+  }
+}

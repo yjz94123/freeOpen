@@ -1,0 +1,16 @@
+{
+  "fields": [
+    {
+      "name": "appId",
+      "type": "text",
+      "label": "App ID",
+      "placeholder": "cli_xxx"
+    },
+    {
+      "name": "appSecret",
+      "type": "password",
+      "label": "App Secret",
+      "placeholder": "••••••••"
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "fields": [
+    {
+      "name": "pairingCode",
+      "type": "text",
+      "label": "Pairing Code",
+      "placeholder": "例如：VQW5X2NV",
+      "required": true
+    }
+  ]
+}

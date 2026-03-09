@@ -1,0 +1,50 @@
+{
+  "name": "OpenInstall",
+  "version": "0.1.6",
+  "private": true,
+  "description": "Desktop installer for OpenClaw.",
+  "author": "OpenInstall",
+  "main": "src/main/main.js",
+  "scripts": {
+    "dev": "node scripts/dev.js",
+    "build": "npm run build:renderer",
+    "build:renderer": "vite build --config vite.renderer.config.mjs",
+    "stage:packaging": "node scripts/stage-packaging.js",
+    "dist": "npm run build:renderer && npm run stage:packaging && electron-builder --config electron-builder.config.cjs",
+    "dist:dir": "npm run build:renderer && npm run stage:packaging && electron-builder --dir --config electron-builder.config.cjs",
+    "dist:mac": "npm run build:renderer && npm run stage:packaging && electron-builder --mac --config electron-builder.config.cjs",
+    "dist:mac:arm64": "npm run build:renderer && npm run stage:packaging && electron-builder --mac --arm64 --config electron-builder.config.cjs",
+    "dist:mac:x64": "npm run build:renderer && npm run stage:packaging && electron-builder --mac --x64 --config electron-builder.config.cjs",
+    "dist:mac:universal": "npm run build:renderer && npm run stage:packaging && electron-builder --mac --universal --config electron-builder.config.cjs",
+    "dist:mac:signed": "node scripts/dist-mac-signed.js",
+    "dist:mac:arm64:signed": "node scripts/dist-mac-signed.js --arch arm64",
+    "dist:mac:x64:signed": "node scripts/dist-mac-signed.js --arch x64",
+    "dist:mac:universal:signed": "node scripts/dist-mac-signed.js --arch universal",
+    "dist:mac:arm64:signed:no-notarize": "node scripts/dist-mac-signed.js --arch arm64 --no-notarize",
+    "dist:win": "npm run build:renderer && npm run stage:packaging && electron-builder --win zip --x64 --config electron-builder.config.cjs",
+    "dist:win:dir": "npm run build:renderer && npm run stage:packaging && electron-builder --win zip --x64 --dir --config electron-builder.config.cjs",
+    "dist:win:installer": "node scripts/check-win-host.js && npm run build:renderer && npm run stage:packaging && electron-builder --win nsis zip --x64 --config electron-builder.config.cjs",
+    "dist:win:exe": "npm run build:renderer && npm run stage:packaging && FORCE_WIN_NSIS=1 electron-builder --win nsis zip --x64 --config electron-builder.config.cjs",
+    "test": "node --test",
+    "check:resources": "node scripts/check-resources.js",
+    "fetch:node": "node scripts/fetch-node.js",
+    "fetch:cmake": "node scripts/fetch-cmake.js",
+    "release:check": "npm test && npm run build:renderer && CHECK_ALL=1 node scripts/check-resources.js"
+  },
+  "dependencies": {
+    "electron-updater": "^6.8.3",
+    "http-proxy-agent": "^7.0.2",
+    "https-proxy-agent": "^7.0.6",
+    "proxy-from-env": "^1.1.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "tar": "^6.2.0"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.3.1",
+    "electron": "^30.0.0",
+    "electron-builder": "^26.8.1",
+    "png-to-ico": "^3.0.1",
+    "vite": "^5.4.0"
+  }
+}

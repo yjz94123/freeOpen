@@ -1,0 +1,20 @@
+{
+  "fields": [
+    {
+      "name": "channelAccessToken",
+      "type": "password",
+      "label": "Channel Access Token",
+      "placeholder": "••••••••",
+      "description": "在 LINE Developers Console → Messaging API → Channel access token 生成",
+      "required": true
+    },
+    {
+      "name": "channelSecret",
+      "type": "password",
+      "label": "Channel Secret",
+      "placeholder": "••••••••",
+      "description": "在 LINE Developers Console → Basic settings → Channel secret",
+      "required": true
+    }
+  ]
+}

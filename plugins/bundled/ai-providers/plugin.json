@@ -1,0 +1,35 @@
+{
+  "id": "com.openclaw.ai-providers",
+  "name": "AI 大模型",
+  "version": "1.0.0",
+  "apiVersion": "1",
+  "capabilities": [
+    "ui.panel",
+    "action.run"
+  ],
+  "permissions": [
+    "openclaw.config.write"
+  ],
+  "entry": {
+    "main": "main.js"
+  },
+  "contributes": {
+    "panels": [
+      {
+        "id": "ai-providers",
+        "title": "AI Key 配置",
+        "slot": "config.panel",
+        "action": "apply",
+        "submitLabel": "应用 AI Key",
+        "note": "API Key 不写入日志",
+        "schema": "schema.json"
+      }
+    ],
+    "diagnostics": [
+      {
+        "id": "config",
+        "title": "AI Provider 配置完整性"
+      }
+    ]
+  }
+}

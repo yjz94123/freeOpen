@@ -1,0 +1,20 @@
+{
+  "fields": [
+    {
+      "name": "baseUrl",
+      "type": "text",
+      "label": "Mattermost 服务地址",
+      "placeholder": "https://mattermost.example.com",
+      "description": "你的 Mattermost 实例 URL",
+      "required": true
+    },
+    {
+      "name": "botToken",
+      "type": "password",
+      "label": "Bot Token",
+      "placeholder": "••••••••",
+      "description": "在 Mattermost → Integrations → Bot Accounts 创建",
+      "required": true
+    }
+  ]
+}

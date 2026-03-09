@@ -1,0 +1,11 @@
+{
+  "fields": [
+    {
+      "name": "token",
+      "type": "password",
+      "label": "Bot Token",
+      "placeholder": "MTxxxxxxxxxxxxxxxxxxxxxxxx.Gxxxxx.••••••••",
+      "required": true
+    }
+  ]
+}

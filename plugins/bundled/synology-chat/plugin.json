@@ -1,0 +1,23 @@
+{
+  "id": "com.openclaw.synology-chat",
+  "name": "群晖 Chat",
+  "version": "1.0.0",
+  "apiVersion": "1",
+  "capabilities": ["ui.panel", "action.run"],
+  "permissions": ["openclaw.config.write"],
+  "entry": { "main": "main.js" },
+  "contributes": {
+    "panels": [
+      {
+        "id": "synology-chat",
+        "title": "Synology Chat 配置",
+        "slot": "config.panel",
+        "action": "apply",
+        "submitLabel": "应用 Synology Chat 配置",
+        "note": "Token 不写入日志",
+        "schema": "schema.json"
+      }
+    ],
+    "diagnostics": [{ "id": "config", "title": "Synology Chat 配置完整性" }]
+  }
+}

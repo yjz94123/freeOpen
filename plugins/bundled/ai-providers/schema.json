@@ -1,0 +1,94 @@
+{
+  "fields": [
+    {
+      "name": "provider",
+      "type": "select",
+      "label": "大模型",
+      "defaultValue": "openai",
+      "options": [
+        { "label": "OpenAI", "value": "openai" },
+        { "label": "Anthropic", "value": "anthropic" },
+        { "label": "Google Gemini", "value": "google" },
+        { "label": "DeepSeek", "value": "deepseek" },
+        { "label": "Groq", "value": "groq" },
+        { "label": "Mistral AI", "value": "mistral" },
+        { "label": "xAI / Grok", "value": "xai" },
+        { "label": "Together AI", "value": "together" },
+        { "label": "OpenRouter", "value": "openrouter" },
+        { "label": "NVIDIA", "value": "nvidia" },
+        { "label": "HuggingFace", "value": "huggingface" },
+        { "label": "Cerebras", "value": "cerebras" },
+        { "label": "Azure OpenAI", "value": "azure" },
+        { "label": "月之暗面 Moonshot", "value": "moonshot" },
+        { "label": "MiniMax", "value": "minimax" },
+        { "label": "通义千问 Qwen", "value": "qwen" },
+        { "label": "火山引擎 / 豆包", "value": "volcengine" },
+        { "label": "百度千帆", "value": "qianfan" },
+        { "label": "Ollama（本地）", "value": "ollama" },
+        { "label": "vLLM（本地）", "value": "vllm" },
+        { "label": "LiteLLM（代理）", "value": "litellm" },
+        { "label": "Other", "value": "other" }
+      ]
+    },
+    {
+      "name": "customKey",
+      "type": "text",
+      "label": "自定义 Key 名",
+      "placeholder": "models.providers.xxx.apiKey",
+      "showWhen": {
+        "field": "provider",
+        "equals": "other"
+      }
+    },
+    {
+      "name": "apiKey",
+      "type": "password",
+      "label": "API Key",
+      "placeholder": "sk-••••••••",
+      "description": "本地服务（Ollama / vLLM / LiteLLM）可不填"
+    },
+    {
+      "name": "baseUrl",
+      "type": "text",
+      "label": "Base URL（可选）",
+      "placeholder": "https://api.openai.com/v1",
+      "description": "留空使用默认地址；本地服务请填写实际地址"
+    },
+    {
+      "name": "model",
+      "type": "text",
+      "label": "默认模型（可选）",
+      "placeholder": "gpt-4o-mini"
+    },
+    {
+      "name": "apiVersion",
+      "type": "text",
+      "label": "API Version（Azure）",
+      "placeholder": "2024-02-15-preview",
+      "showWhen": {
+        "field": "provider",
+        "equals": "azure"
+      }
+    },
+    {
+      "name": "resource",
+      "type": "text",
+      "label": "Azure Resource",
+      "placeholder": "my-azure-resource",
+      "showWhen": {
+        "field": "provider",
+        "equals": "azure"
+      }
+    },
+    {
+      "name": "projectId",
+      "type": "text",
+      "label": "Project ID（Google）",
+      "placeholder": "project-id",
+      "showWhen": {
+        "field": "provider",
+        "equals": "google"
+      }
+    }
+  ]
+}

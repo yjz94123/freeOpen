@@ -1,0 +1,20 @@
+{
+  "fields": [
+    {
+      "name": "baseUrl",
+      "type": "text",
+      "label": "Nextcloud 服务地址",
+      "placeholder": "https://nextcloud.example.com",
+      "description": "你的 Nextcloud 实例根 URL",
+      "required": true
+    },
+    {
+      "name": "botSecret",
+      "type": "password",
+      "label": "Bot Secret",
+      "placeholder": "••••••••",
+      "description": "在 Nextcloud Talk → 机器人管理 中创建机器人时生成的 Secret",
+      "required": true
+    }
+  ]
+}

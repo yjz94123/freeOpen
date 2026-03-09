@@ -1,0 +1,44 @@
+{
+  "id": "com.openclaw.feishu",
+  "name": "飞书",
+  "version": "1.0.0",
+  "apiVersion": "1",
+  "capabilities": [
+    "ui.panel",
+    "action.run"
+  ],
+  "permissions": [
+    "openclaw.config.write"
+  ],
+  "entry": {
+    "main": "main.js"
+  },
+  "contributes": {
+    "panels": [
+      {
+        "id": "feishu",
+        "title": "飞书配置",
+        "slot": "config.panel",
+        "action": "apply",
+        "submitLabel": "应用飞书配置",
+        "note": "App Secret 不写入日志",
+        "schema": "schema.json"
+      },
+      {
+        "id": "feishu-pairing",
+        "title": "飞书配对审批",
+        "slot": "config.panel",
+        "action": "approvePairing",
+        "submitLabel": "审批配对码",
+        "note": "收到 Pairing code 后在这里审批",
+        "schema": "pairing-schema.json"
+      }
+    ],
+    "diagnostics": [
+      {
+        "id": "config",
+        "title": "飞书配置完整性"
+      }
+    ]
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "id": "com.openclaw.dingtalk",
+  "name": "钉钉",
+  "version": "1.0.0",
+  "apiVersion": "1",
+  "capabilities": [
+    "ui.panel",
+    "action.run"
+  ],
+  "permissions": [
+    "openclaw.config.write"
+  ],
+  "entry": {
+    "main": "main.js"
+  },
+  "contributes": {
+    "panels": [
+      {
+        "id": "dingtalk",
+        "title": "钉钉配置",
+        "slot": "config.panel",
+        "action": "apply",
+        "submitLabel": "应用钉钉配置",
+        "note": "ClientSecret 不写入日志",
+        "schema": "schema.json"
+      }
+    ],
+    "diagnostics": [
+      {
+        "id": "config",
+        "title": "钉钉配置完整性"
+      }
+    ]
+  }
+}

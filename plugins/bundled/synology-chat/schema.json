@@ -1,0 +1,20 @@
+{
+  "fields": [
+    {
+      "name": "token",
+      "type": "password",
+      "label": "Bot Token",
+      "placeholder": "••••••••",
+      "description": "在 Synology Chat → 机器人 → 创建机器人 获取",
+      "required": true
+    },
+    {
+      "name": "incomingUrl",
+      "type": "text",
+      "label": "Incoming Webhook URL",
+      "placeholder": "https://synology.example.com:5001/webapi/entry.cgi?api=SYNO.Chat.External&...",
+      "description": "Synology Chat 机器人的 Incoming Webhook 地址",
+      "required": true
+    }
+  ]
+}

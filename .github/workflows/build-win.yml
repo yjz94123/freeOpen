@@ -1,0 +1,92 @@
+name: Build Windows
+
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Install npm dependencies
+        run: npm install
+
+      # ── 下载 win32-x64 Node 运行时（必须与内嵌版本一致）─────────────────────
+      - name: Download bundled Node.js runtime
+        shell: pwsh
+        run: |
+          $ver = "20.11.1"
+          $url = "https://nodejs.org/dist/v$ver/node-v$ver-win-x64.zip"
+          Invoke-WebRequest $url -OutFile node.zip
+          Expand-Archive node.zip -DestinationPath node-tmp
+          New-Item -Force -ItemType Directory resources/node/win32-x64 | Out-Null
+          Copy-Item "node-tmp/node-v$ver-win-x64/node.exe" resources/node/win32-x64/
+          Copy-Item "node-tmp/node-v$ver-win-x64/node_modules/npm" resources/node/win32-x64/npm -Recurse
+          Remove-Item node.zip, node-tmp -Recurse -Force
+
+      # ── 下载 win32-x64 CMake ───────────────────────────────────────────────
+      - name: Download bundled CMake
+        shell: pwsh
+        run: |
+          $ver = "3.31.7"
+          $url = "https://github.com/Kitware/CMake/releases/download/v$ver/cmake-$ver-windows-x86_64.zip"
+          Invoke-WebRequest $url -OutFile cmake.zip
+          Expand-Archive cmake.zip -DestinationPath cmake-tmp
+          $src = "cmake-tmp/cmake-$ver-windows-x86_64"
+          New-Item -Force -ItemType Directory resources/cmake/win32-x64/bin | Out-Null
+          Copy-Item "$src/bin/cmake.exe" resources/cmake/win32-x64/bin/
+          Copy-Item "$src/share" resources/cmake/win32-x64/share -Recurse
+          Remove-Item cmake.zip, cmake-tmp -Recurse -Force
+
+      # ── 预编译 openclaw（用内嵌 Node 20.11.1，native .node ABI 必须匹配）──
+      - name: Pre-build openclaw with bundled Node
+        shell: bash
+        run: |
+          TARBALL_URL=$(node -e "
+            const https = require('https');
+            https.get('https://registry.npmmirror.com/openclaw', res => {
+              let d = '';
+              res.on('data', c => d += c);
+              res.on('end', () => {
+                const meta = JSON.parse(d);
+                const ver = meta['dist-tags'].latest;
+                console.log(meta.versions[ver].dist.tarball);
+              });
+            });
+          ")
+
+          mkdir -p openclaw-work
+          curl -fsSL "$TARBALL_URL" -o openclaw-work/openclaw.tgz
+          tar xzf openclaw-work/openclaw.tgz -C openclaw-work
+          mv openclaw-work/package openclaw-work/openclaw
+
+          # 用内嵌的 node 20.11.1 安装依赖，保证 ABI 匹配
+          BUNDLED_NODE="resources/node/win32-x64/node.exe"
+          BUNDLED_NPM="resources/node/win32-x64/npm/bin/npm-cli.js"
+          "$BUNDLED_NODE" "$BUNDLED_NPM" install \
+            --omit=dev \
+            --registry=https://registry.npmmirror.com \
+            --prefix=./openclaw-work/openclaw \
+            --no-fund --no-audit
+
+          mkdir -p resources/openclaw
+          cp -r openclaw-work/openclaw/. resources/openclaw/
+          rm -rf openclaw-work
+
+      # ── 打包 ──────────────────────────────────────────────────────────────
+      - name: Build Windows package
+        run: npm run dist:win
+        env:
+          WIN_ONLY: '1'
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: windows-package
+          path: dist/

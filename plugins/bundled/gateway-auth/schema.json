@@ -1,0 +1,34 @@
+{
+  "fields": [
+    {
+      "name": "gatewayMode",
+      "type": "select",
+      "label": "网关模式",
+      "defaultValue": "local",
+      "options": [
+        { "label": "本地（local）", "value": "local" },
+        { "label": "远程（remote）", "value": "remote" }
+      ]
+    },
+    {
+      "name": "authMode",
+      "type": "select",
+      "label": "认证模式",
+      "defaultValue": "token",
+      "options": [
+        { "label": "Token 认证", "value": "token" },
+        { "label": "无认证（none）", "value": "none" }
+      ]
+    },
+    {
+      "name": "authToken",
+      "type": "password",
+      "label": "认证 Token",
+      "placeholder": "填写 gateway auth token",
+      "showWhen": {
+        "field": "authMode",
+        "equals": "token"
+      }
+    }
+  ]
+}

@@ -1,0 +1,93 @@
+{
+  "fields": [
+    {
+      "name": "toolsProfile",
+      "type": "select",
+      "label": "工具权限档位（tools.profile）",
+      "defaultValue": "full",
+      "options": [
+        { "label": "完整（full）", "value": "full" },
+        { "label": "编码（coding）", "value": "coding" },
+        { "label": "消息（messaging）", "value": "messaging" },
+        { "label": "最小（minimal）", "value": "minimal" }
+      ],
+      "description": "全局工具的基础权限档位。full 最开放；coding 偏代码；messaging 偏消息收发；minimal 仅保留最小能力。"
+    },
+    {
+      "name": "sandboxMode",
+      "type": "select",
+      "label": "沙箱模式（agents.defaults.sandbox.mode）",
+      "defaultValue": "non-main",
+      "options": [
+        { "label": "关闭（off）", "value": "off" },
+        { "label": "非主会话（non-main）", "value": "non-main" },
+        { "label": "全部会话（all）", "value": "all" }
+      ],
+      "description": "控制命令是否在隔离环境运行。off 直接在主机执行风险最高；non-main 适合日常；all 安全性最高。"
+    },
+    {
+      "name": "execHost",
+      "type": "select",
+      "label": "Exec 执行宿主（tools.exec.host）",
+      "defaultValue": "sandbox",
+      "options": [
+        { "label": "沙箱（sandbox）", "value": "sandbox" },
+        { "label": "网关主机（gateway）", "value": "gateway" },
+        { "label": "节点（node）", "value": "node" }
+      ],
+      "description": "Exec 命令在哪台环境执行。sandbox 更安全；gateway/node 会直接触达真实主机或远端节点。"
+    },
+    {
+      "name": "execSecurity",
+      "type": "select",
+      "label": "Exec 安全策略（tools.exec.security）",
+      "defaultValue": "deny",
+      "options": [
+        { "label": "拒绝（deny）", "value": "deny" },
+        { "label": "白名单（allowlist）", "value": "allowlist" },
+        { "label": "完全放开（full）", "value": "full" }
+      ],
+      "description": "Exec 的放行强度。deny 全拒绝；allowlist 仅允许白名单；full 基本不限制（风险最高）。"
+    },
+    {
+      "name": "execAsk",
+      "type": "select",
+      "label": "Exec 审批策略（tools.exec.ask）",
+      "defaultValue": "on-miss",
+      "options": [
+        { "label": "缺失时询问（on-miss）", "value": "on-miss" },
+        { "label": "总是询问（always）", "value": "always" },
+        { "label": "不询问（off）", "value": "off" }
+      ],
+      "description": "Exec 审批弹窗策略。always 最保守；on-miss 平衡体验；off 几乎不确认（请谨慎）。"
+    },
+    {
+      "name": "execEnabled",
+      "type": "checkbox",
+      "label": "允许 Exec（exec）",
+      "defaultValue": true,
+      "description": "总开关。关闭后将禁止模型执行系统命令（写入 tools.deny）；开启后恢复 exec 能力。"
+    },
+    {
+      "name": "webSearchEnabled",
+      "type": "checkbox",
+      "label": "允许 Web Search（web_search）",
+      "defaultValue": true,
+      "description": "允许模型联网搜索网页摘要。关闭后模型不能调用 web_search。"
+    },
+    {
+      "name": "webFetchEnabled",
+      "type": "checkbox",
+      "label": "允许 Web Fetch（web_fetch）",
+      "defaultValue": true,
+      "description": "允许模型抓取并读取网页正文。关闭后不能调用 web_fetch；若全局 allow/deny 冲突，以更严格策略为准。"
+    },
+    {
+      "name": "elevatedEnabled",
+      "type": "checkbox",
+      "label": "允许 Elevated（主机提权执行）",
+      "defaultValue": false,
+      "description": "是否允许提权到主机执行（/elevated）。开启后命令可绕过部分沙箱限制，仅建议受信环境启用。"
+    }
+  ]
+}

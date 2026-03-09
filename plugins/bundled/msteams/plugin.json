@@ -1,0 +1,23 @@
+{
+  "id": "com.openclaw.msteams",
+  "name": "微软 Teams",
+  "version": "1.0.0",
+  "apiVersion": "1",
+  "capabilities": ["ui.panel", "action.run"],
+  "permissions": ["openclaw.config.write"],
+  "entry": { "main": "main.js" },
+  "contributes": {
+    "panels": [
+      {
+        "id": "msteams",
+        "title": "Microsoft Teams 配置",
+        "slot": "config.panel",
+        "action": "apply",
+        "submitLabel": "应用 Teams 配置",
+        "note": "Client Secret 不写入日志，需要在 Azure 开放 /api/messages 端口 3978",
+        "schema": "schema.json"
+      }
+    ],
+    "diagnostics": [{ "id": "config", "title": "Microsoft Teams 配置完整性" }]
+  }
+}

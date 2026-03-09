@@ -1,0 +1,53 @@
+{
+  "id": "com.openclaw.qq",
+  "name": "QQ",
+  "version": "1.0.0",
+  "apiVersion": "1",
+  "capabilities": [
+    "ui.panel",
+    "action.run"
+  ],
+  "permissions": [
+    "openclaw.config.write"
+  ],
+  "entry": {
+    "main": "main.js"
+  },
+  "contributes": {
+    "panels": [
+      {
+        "id": "qq-install",
+        "title": "安装 QQ Bot 插件",
+        "slot": "config.panel",
+        "action": "install",
+        "submitLabel": "安装 @sliverp/qqbot",
+        "note": "执行 openclaw plugins install @sliverp/qqbot@latest",
+        "schema": "install-schema.json"
+      },
+      {
+        "id": "qq-setup",
+        "title": "QQ 初始化",
+        "slot": "config.panel",
+        "action": "setup",
+        "submitLabel": "执行 openclaw china setup",
+        "note": "扫码登录 / 初始化 QQ Bot",
+        "schema": "install-schema.json"
+      },
+      {
+        "id": "qq-config",
+        "title": "QQ 配置",
+        "slot": "config.panel",
+        "action": "apply",
+        "submitLabel": "应用 QQ 配置",
+        "note": "OneBot 11 / HTTP API 地址",
+        "schema": "schema.json"
+      }
+    ],
+    "diagnostics": [
+      {
+        "id": "config",
+        "title": "QQ 配置完整性"
+      }
+    ]
+  }
+}

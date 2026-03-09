@@ -1,0 +1,23 @@
+{
+  "id": "com.openclaw.bluebubbles",
+  "name": "BlueBubbles Setup",
+  "version": "1.0.0",
+  "apiVersion": "1",
+  "capabilities": ["ui.panel", "action.run"],
+  "permissions": ["openclaw.config.write"],
+  "entry": { "main": "main.js" },
+  "contributes": {
+    "panels": [
+      {
+        "id": "bluebubbles",
+        "title": "BlueBubbles（iMessage）配置",
+        "slot": "config.panel",
+        "action": "apply",
+        "submitLabel": "应用 BlueBubbles 配置",
+        "note": "需要在 macOS 上运行 BlueBubbles 服务端，密码不写入日志",
+        "schema": "schema.json"
+      }
+    ],
+    "diagnostics": [{ "id": "config", "title": "BlueBubbles 配置完整性" }]
+  }
+}

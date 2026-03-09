@@ -1,0 +1,38 @@
+{
+  "fields": [
+    {
+      "name": "host",
+      "type": "text",
+      "label": "IRC 服务器地址",
+      "placeholder": "irc.libera.chat",
+      "required": true
+    },
+    {
+      "name": "port",
+      "type": "text",
+      "label": "端口",
+      "placeholder": "6697",
+      "defaultValue": "6697"
+    },
+    {
+      "name": "nick",
+      "type": "text",
+      "label": "昵称（Nick）",
+      "placeholder": "mybot",
+      "required": true
+    },
+    {
+      "name": "tls",
+      "type": "checkbox",
+      "label": "启用 TLS/SSL",
+      "defaultValue": true
+    },
+    {
+      "name": "password",
+      "type": "password",
+      "label": "NickServ 密码（可选）",
+      "placeholder": "••••••••",
+      "description": "用于 NickServ 认证，可选"
+    }
+  ]
+}

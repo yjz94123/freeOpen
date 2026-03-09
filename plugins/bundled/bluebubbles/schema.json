@@ -1,0 +1,20 @@
+{
+  "fields": [
+    {
+      "name": "serverUrl",
+      "type": "text",
+      "label": "BlueBubbles 服务地址",
+      "placeholder": "http://192.168.1.100:1234",
+      "description": "运行 BlueBubbles Server 的 Mac 地址和端口",
+      "required": true
+    },
+    {
+      "name": "password",
+      "type": "password",
+      "label": "服务密码",
+      "placeholder": "••••••••",
+      "description": "在 BlueBubbles Server → 设置中设置的密码",
+      "required": true
+    }
+  ]
+}

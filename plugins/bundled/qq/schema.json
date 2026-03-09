@@ -1,0 +1,19 @@
+{
+  "fields": [
+    {
+      "name": "httpApiUrl",
+      "type": "text",
+      "label": "OneBot HTTP API 地址",
+      "placeholder": "http://127.0.0.1:3001",
+      "required": true,
+      "description": "NapCatQQ / LLOneBot 等框架的 HTTP API 监听地址"
+    },
+    {
+      "name": "token",
+      "type": "password",
+      "label": "访问令牌（可选）",
+      "placeholder": "••••••••",
+      "description": "OneBot 访问令牌，未设置可留空"
+    }
+  ]
+}

@@ -1,0 +1,292 @@
+{
+  "version": "1",
+  "categories": [
+    { "id": "all",       "name": "全部" },
+    { "id": "community", "name": "社区" }
+  ],
+  "plugins": [
+    {
+      "id": "com.openclaw.feishu",
+      "name": "飞书 / Lark",
+      "description": "接入飞书开放平台，支持消息推送、多维表格机器人、工单处理与审批流程自动化。",
+      "category": "messaging",
+      "version": "1.0.0",
+      "author": "OpenClaw Team",
+      "bundled": true,
+      "icon": "feishu",
+      "tags": ["飞书", "Lark", "IM", "企业通讯"]
+    },
+    {
+      "id": "com.openclaw.ai-providers",
+      "name": "AI 大模型",
+      "description": "统一配置 OpenAI、Anthropic Claude、Azure OpenAI、Google Gemini 等主流 AI 服务的 API Key 与模型参数。",
+      "category": "ai",
+      "version": "1.0.0",
+      "author": "OpenClaw Team",
+      "bundled": true,
+      "icon": "ai",
+      "tags": ["AI", "LLM", "OpenAI", "Claude", "Gemini"]
+    },
+    {
+      "id": "com.openclaw.dingtalk",
+      "name": "钉钉",
+      "description": "接入钉钉开放平台，支持企业机器人消息收发、Stream 模式长连接与卡片消息。",
+      "category": "messaging",
+      "version": "1.0.0",
+      "author": "OpenClaw Team",
+      "bundled": true,
+      "icon": "dingtalk",
+      "tags": ["钉钉", "DingTalk", "IM", "企业通讯"]
+    }
+  ],
+  "communityPlugins": [
+    {
+      "id": "memory-lancedb-pro",
+      "name": "Memory (LanceDB Pro)",
+      "description": "基于 LanceDB 的增强长期记忆，支持混合检索（Vector + BM25）、Cross-Encoder 重排序、多作用域隔离与管理 CLI。",
+      "category": "community",
+      "version": "1.0.13",
+      "author": "win4r",
+      "license": "MIT",
+      "githubUrl": "https://github.com/win4r/memory-lancedb-pro",
+      "npmPackage": "memory-lancedb-pro",
+      "icon": "knowledge",
+      "tags": ["内存", "LanceDB", "RAG", "向量检索"]
+    },
+    {
+      "id": "openclaw-channel-dingtalk",
+      "name": "DingTalk Channel",
+      "description": "钉钉机器人频道插件，将 OpenClaw 接入钉钉群机器人，支持消息收发与命令响应。",
+      "category": "community",
+      "version": "0.1.0",
+      "author": "soimy",
+      "license": "MIT",
+      "githubUrl": "https://github.com/soimy/openclaw-channel-dingtalk",
+      "npmPackage": "openclaw-channel-dingtalk",
+      "icon": "dingtalk",
+      "tags": ["钉钉", "DingTalk", "频道", "IM"]
+    },
+    {
+      "id": "openclaw-linear",
+      "name": "Linear",
+      "description": "Linear 项目管理集成，支持 Issue 查询与创建、Webhook 事件监听、Sprint 状态播报与 AI 辅助分析。",
+      "category": "community",
+      "version": "0.2.0",
+      "author": "stepandel",
+      "license": "MIT",
+      "githubUrl": "https://github.com/stepandel/openclaw-linear",
+      "npmPackage": "openclaw-linear",
+      "icon": "jira",
+      "tags": ["Linear", "项目管理", "Issue", "Webhook"]
+    },
+    {
+      "id": "memos-cloud-openclaw-plugin",
+      "name": "MemOS Cloud Memory",
+      "description": "官方 MemOS Cloud 记忆插件，在每次 Agent 运行前自动召回历史记忆，结束后持久化对话摘要。",
+      "category": "community",
+      "version": "1.2.0",
+      "author": "MemTensor",
+      "license": "Apache-2.0",
+      "githubUrl": "https://github.com/MemTensor/MemOS-Cloud-OpenClaw-Plugin",
+      "npmPackage": "memos-cloud-openclaw-plugin",
+      "icon": "knowledge",
+      "tags": ["记忆", "Cloud", "RAG", "持久化"]
+    },
+    {
+      "id": "openclaw-telemetry",
+      "name": "Telemetry",
+      "description": "遥测插件，采集工具调用、LLM 用量、Agent 生命周期与消息事件，输出至 JSONL 及 Syslog（支持 SIEM 集成）。",
+      "category": "community",
+      "version": "0.3.0",
+      "author": "knostic",
+      "license": "MIT",
+      "githubUrl": "https://github.com/knostic/openclaw-telemetry",
+      "npmPackage": "openclaw-telemetry",
+      "icon": "monitor",
+      "tags": ["遥测", "日志", "SIEM", "运维"]
+    },
+    {
+      "id": "openclaw-moral-policy",
+      "name": "Moral Policy Guard",
+      "description": "伦理策略门禁插件，在 Agent 执行工具调用前依据可配置的规则集进行审计与阻断，支持审计日志与回滚机制。",
+      "category": "community",
+      "version": "0.1.0",
+      "author": "Metallicode",
+      "license": "MIT",
+      "githubUrl": "https://github.com/Metallicode/openclaw-moral-policy",
+      "npmPackage": "openclaw-moral-policy",
+      "icon": "monitor",
+      "tags": ["安全", "策略", "审计", "合规"]
+    },
+    {
+      "id": "openclaw-plugin-claude-code",
+      "name": "Claude Code Runner",
+      "description": "在 rootless Podman 容器中运行 Claude Code CLI，为 OpenClaw Agent 提供沙盒化代码执行能力。",
+      "category": "community",
+      "version": "0.1.0",
+      "author": "13rac1",
+      "license": "MIT",
+      "githubUrl": "https://github.com/13rac1/openclaw-plugin-claude-code",
+      "npmPackage": "openclaw-plugin-claude-code",
+      "icon": "ai",
+      "tags": ["Claude Code", "代码执行", "沙箱", "Podman"]
+    },
+    {
+      "id": "openclaw-plugin-social",
+      "name": "Social Media Scheduler",
+      "description": "社交媒体内容调度插件，支持类 Buffer 的定时发布功能，底层使用 dstask 管理任务队列。",
+      "category": "community",
+      "version": "0.1.0",
+      "author": "pepicrft",
+      "license": "MIT",
+      "githubUrl": "https://github.com/pepicrft/openclaw-plugin-social",
+      "npmPackage": "openclaw-plugin-social",
+      "icon": "webhook",
+      "tags": ["社交媒体", "调度", "自动发布"]
+    },
+    {
+      "id": "openclaw-plugin-immich",
+      "name": "Immich Photos",
+      "description": "自托管 Immich 照片/视频服务集成，让 Agent 能够搜索、描述与管理本地相册内容。",
+      "category": "community",
+      "version": "0.1.0",
+      "author": "zjorichardson",
+      "license": "MIT",
+      "githubUrl": "https://github.com/zjorichardson/openclaw-plugin-immich",
+      "npmPackage": "openclaw-plugin-immich",
+      "icon": "image",
+      "tags": ["Immich", "照片", "媒体管理", "自托管"]
+    },
+    {
+      "id": "openclaw-plugin-team-memory",
+      "name": "Team Memory",
+      "description": "云端团队记忆插件，聚合 Gmail、GitHub、Notion、Slack 数据，构建跨工具的持久化团队知识库。",
+      "category": "community",
+      "version": "0.2.0",
+      "author": "momo-personal-assistant",
+      "license": "MIT",
+      "githubUrl": "https://github.com/momo-personal-assistant/openclaw-plugin",
+      "npmPackage": "openclaw-plugin-team-memory",
+      "icon": "knowledge",
+      "tags": ["团队记忆", "Gmail", "GitHub", "Notion", "Slack"]
+    }
+  ],
+  "skillMarket": {
+    "sections": [
+      {
+        "id": "openclaw-essential",
+        "name": "OpenClaw 必备 Skill",
+        "description": "优先安装，覆盖文档、测试、安全与运维基线。",
+        "skills": [
+          {
+            "id": "skill-doc",
+            "name": "doc",
+            "description": "快速定位与总结技术文档，适合 OpenClaw 插件规范、接口约束和迁移说明编写。",
+            "source": "openai/skills/.curated",
+            "repoUrl": "https://github.com/openai/skills/tree/main/skills/.curated/doc",
+            "level": "必备",
+            "maintainers": ["OpenAI"],
+            "tags": ["文档", "知识检索", "规范沉淀"]
+          },
+          {
+            "id": "skill-security-best-practices",
+            "name": "security-best-practices",
+            "description": "在实现前后检查常见安全基线，降低插件权限、配置与供应链安全风险。",
+            "source": "openai/skills/.curated",
+            "repoUrl": "https://github.com/openai/skills/tree/main/skills/.curated/security-best-practices",
+            "level": "必备",
+            "maintainers": ["OpenAI"],
+            "tags": ["安全基线", "风险检查", "最佳实践"]
+          },
+          {
+            "id": "skill-security-threat-model",
+            "name": "security-threat-model",
+            "description": "对新插件或新能力做威胁建模，提前识别攻击面与权限边界问题。",
+            "source": "openai/skills/.curated",
+            "repoUrl": "https://github.com/openai/skills/tree/main/skills/.curated/security-threat-model",
+            "level": "必备",
+            "maintainers": ["OpenAI"],
+            "tags": ["威胁建模", "权限边界", "设计评审"]
+          },
+          {
+            "id": "skill-playwright",
+            "name": "playwright",
+            "description": "自动化回归 UI 流程，适合验证安装器页面、插件市场与配置变更流程。",
+            "source": "openai/skills/.curated",
+            "repoUrl": "https://github.com/openai/skills/tree/main/skills/.curated/playwright",
+            "level": "必备",
+            "maintainers": ["OpenAI"],
+            "tags": ["E2E", "回归测试", "前端自动化"]
+          },
+          {
+            "id": "skill-sentry",
+            "name": "sentry",
+            "description": "帮助接入与排查错误监控链路，快速定位线上异常和崩溃上下文。",
+            "source": "openai/skills/.curated",
+            "repoUrl": "https://github.com/openai/skills/tree/main/skills/.curated/sentry",
+            "level": "必备",
+            "maintainers": ["OpenAI"],
+            "tags": ["监控", "异常追踪", "可观测性"]
+          }
+        ]
+      },
+      {
+        "id": "openclaw-popular",
+        "name": "OpenClaw 热门 Skill",
+        "description": "社区常用能力，适合提升协作效率与交付速度。",
+        "skills": [
+          {
+            "id": "skill-gh-fix-ci",
+            "name": "gh-fix-ci",
+            "description": "快速分析并修复 CI 失败任务，缩短 PR 合并前的等待时间。",
+            "source": "openai/skills/.curated",
+            "repoUrl": "https://github.com/openai/skills/tree/main/skills/.curated/gh-fix-ci",
+            "level": "热门",
+            "maintainers": ["OpenAI"],
+            "tags": ["GitHub", "CI", "工程效率"]
+          },
+          {
+            "id": "skill-gh-address-comments",
+            "name": "gh-address-comments",
+            "description": "按审查意见批量处理代码评审评论，统一修复并生成清晰变更反馈。",
+            "source": "openai/skills/.curated",
+            "repoUrl": "https://github.com/openai/skills/tree/main/skills/.curated/gh-address-comments",
+            "level": "热门",
+            "maintainers": ["OpenAI"],
+            "tags": ["Code Review", "GitHub", "协作"]
+          },
+          {
+            "id": "skill-notion-spec-to-implementation",
+            "name": "notion-spec-to-implementation",
+            "description": "把 Notion 方案文档快速拆解为可落地实现任务，减少需求到开发的切换成本。",
+            "source": "openai/skills/.curated",
+            "repoUrl": "https://github.com/openai/skills/tree/main/skills/.curated/notion-spec-to-implementation",
+            "level": "热门",
+            "maintainers": ["OpenAI"],
+            "tags": ["Notion", "需求拆解", "实现规划"]
+          },
+          {
+            "id": "skill-screenshot",
+            "name": "screenshot",
+            "description": "自动抓取 UI 截图并用于对比，便于回归验证和问题复现。",
+            "source": "openai/skills/.curated",
+            "repoUrl": "https://github.com/openai/skills/tree/main/skills/.curated/screenshot",
+            "level": "热门",
+            "maintainers": ["OpenAI"],
+            "tags": ["截图", "回归验证", "问题复现"]
+          },
+          {
+            "id": "skill-linear",
+            "name": "linear",
+            "description": "连接 Linear 工作流，将 OpenClaw 的缺陷和需求快速同步到任务系统。",
+            "source": "openai/skills/.curated",
+            "repoUrl": "https://github.com/openai/skills/tree/main/skills/.curated/linear",
+            "level": "热门",
+            "maintainers": ["OpenAI"],
+            "tags": ["Linear", "项目管理", "协作流转"]
+          }
+        ]
+      }
+    ]
+  }
+}

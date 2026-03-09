@@ -1,0 +1,31 @@
+{
+  "id": "com.openclaw.tool-permissions",
+  "name": "工具权限",
+  "version": "1.0.0",
+  "apiVersion": "1",
+  "capabilities": [
+    "ui.panel",
+    "action.run"
+  ],
+  "permissions": [
+    "openclaw.config.read",
+    "openclaw.config.write"
+  ],
+  "entry": {
+    "main": "main.js"
+  },
+  "contributes": {
+    "panels": [
+      {
+        "id": "tool-permissions",
+        "title": "工具权限中心",
+        "slot": "config.panel",
+        "action": "apply",
+        "preloadAction": "loadCurrent",
+        "submitLabel": "保存权限",
+        "note": "集中管理执行、联网、沙箱与提权相关权限",
+        "schema": "schema.json"
+      }
+    ]
+  }
+}
