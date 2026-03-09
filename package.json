@@ -1,6 +1,6 @@
 {
   "name": "OpenInstall",
-  "version": "0.1.6",
+  "version": "0.1.7",
   "private": true,
   "description": "Desktop installer for OpenClaw.",
   "author": "OpenInstall",
