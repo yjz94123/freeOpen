@@ -32,6 +32,7 @@ const { toHumanError, isXcodeError } = require('./error-map');
 const { isSensitiveKey, maskValue } = require('./redaction');
 const { getRequestOptions, getProxyUrl } = require('./network-proxy');
 const { loadSettings, saveSettings } = require('./settings');
+const { installShim, ensureMacPathConfig } = require('./shim');
 const {
   resolveSkillDirName,
   parseGithubSkillUrl,
@@ -2002,6 +2003,19 @@ ipcMain.on('renderer:action', (_, action) => {
         } else {
           sendLog(`使用 openclaw ${command.label} 进行安装。`);
           await runOpenclawCommand(entry, command.args, env, showRawErrors, tracker, 'install');
+        }
+        // 创建系统 shim，使用户可在终端直接使用 openclaw 命令
+        ensureMacPathConfig();
+        const shimResult = installShim(entry);
+        if (shimResult) {
+          const shimPath = shimResult.shimPath;
+          if (shimResult.needsPathReload) {
+            sendLog(`已创建终端快捷命令：${shimPath}`);
+            sendLog('请重新打开终端或重新登录后，即可使用 openclaw 命令。');
+          } else {
+            sendLog(`已创建终端快捷命令：${shimPath}`);
+            sendLog('新开终端窗口即可使用 openclaw 命令。');
+          }
         }
         sendLog('安装完成，可点击”启动”。');
       }

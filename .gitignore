@@ -4,6 +4,11 @@ build/
 .packaging/
 resources/.tmp/
 
+# 运行时下载的二进制，不提交到 git（CI 构建时自动下载）
+resources/node/
+resources/cmake/
+resources/openclaw/
+
 # 敏感配置，不提交
 .env.mac
 *.p12
