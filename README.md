@@ -51,10 +51,59 @@
 }
 ```
 
-## 开发运行
+## 本地开发
 
-1) `npm install`
-2) `npm run dev`
+### 环境要求
+
+- Node.js 20（与 Windows 构建工作流保持一致）
+- npm
+- macOS 或 Windows 桌面环境
+
+### 安装依赖并启动
+
+```bash
+npm install
+npm run dev
+```
+
+`npm run dev` 会同时启动 Vite 开发服务器和 Electron：
+
+1. 从 `127.0.0.1:5173` 开始查找可用端口
+2. 启动渲染进程的 Vite 开发服务器
+3. 等待开发服务器就绪后启动 Electron 窗口
+4. Electron 退出时关闭 Vite 进程
+
+如需指定渲染进程监听地址或起始端口，可设置：
+
+```bash
+ELECTRON_RENDERER_HOST=127.0.0.1 VITE_DEV_PORT=5174 npm run dev
+```
+
+仅启动界面开发环境不要求提前放置内置 Node。若要在开发环境中测试 OpenClaw 的安装、启动或依赖管理流程，请先按上文“内置 Node 资源放置”准备当前平台资源，并运行：
+
+```bash
+npm run check:resources
+```
+
+### 本地验证
+
+运行 Node.js 测试：
+
+```bash
+npm test
+```
+
+验证渲染进程可以完成生产构建：
+
+```bash
+npm run build:renderer
+```
+
+发布前完整检查还会验证所有平台的内置资源：
+
+```bash
+npm run release:check
+```
 
 ## macOS 正式签名与公证
 
